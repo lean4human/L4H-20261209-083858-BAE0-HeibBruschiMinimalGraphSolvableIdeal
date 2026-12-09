@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $K$ be any field of characteristic zero and $\\mathfrak g$ a finite-dimensional Lie algebra over $K$. Fix a minimal-graph-admissible basis $b=(x_j)_{j=1}^n$ and let $G=(V,E)$ be the corresponding minimal graph.",
+      "id": "field-and-fixed-graph",
+      "lean_fragment": "  ∀ (K : Type) [Field K] [CharZero K],\n    ∀ (L : Type) [LieRing L] [LieAlgebra K L] (n : ℕ) (b : Basis (Fin n) K L),\n      HeibBruschi80.IsAdmissible b → LieAlgebra.center K L ≠ ⊥ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The basis is minimal-graph-admissible when there are coefficients $\\alpha_{jk}=-\\alpha_{kj}$ and a symmetric index map $\\delta$ such that $[x_j,x_k]=\\alpha_{jk}x_{\\delta(j,k)}$. Use the convention $\\delta(j,k)=0$ exactly when $\\alpha_{jk}=0$, with $x_0=0$.",
+      "id": "admissible-bracket-table",
+      "lean_fragment": "def HeibBruschi80.IsAdmissible {n : ℕ} (b : Basis (Fin n) K L) : Prop :=\n  ∃ (α : Fin n → Fin n → K) (δ : Fin n → Fin n → Option (Fin n)),\n    (∀ j k, α j k = -α k j) ∧ (∀ j k, δ j k = δ k j) ∧\n    (∀ j k, δ j k = none ↔ α j k = 0) ∧\n    ∀ j k, ⁅b j, b k⁆ = α j k • (δ j k).elim 0 b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph has one vertex $v_j$ per basis vector. It has an edge $v_j\\to v_\\ell$ labeled $v_k$ exactly when $[x_j,x_k]=\\lambda x_\\ell$ for some $\\lambda\\in K^\\times$.",
+      "id": "minimal-graph-edges",
+      "lean_fragment": "def HeibBruschi80.Edge {n : ℕ} (b : Basis (Fin n) K L) (j k l : Fin n) : Prop :=\n  ∃ κ : K, κ ≠ 0 ∧ ⁅b j, b k⁆ = κ • b l",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If the center $Z(\\mathfrak g)$ is nonzero",
+      "id": "nonzero-center",
+      "lean_fragment": "LieAlgebra.center K L ≠ ⊥ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a nonempty proper subset $W\\subsetneq V$ with the ideal-graph-property",
+      "id": "proper-nonempty-subset",
+      "lean_fragment": "∃ W : Set (Fin n), W.Nonempty ∧ W ≠ Set.univ ∧ HeibBruschi80.IdealGraphProperty b W",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ideal-graph-property means that every edge whose source lies in $W$ has its target in $W$.",
+      "id": "outgoing-edge-closure",
+      "lean_fragment": "def HeibBruschi80.IdealGraphProperty {n : ℕ} (b : Basis (Fin n) K L)\n    (W : Set (Fin n)) : Prop :=\n  ∀ j k l, HeibBruschi80.Edge b j k l → j ∈ W → l ∈ W",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\operatorname{span}_K\\{x_j:v_j\\in W\\}$ is a solvable Lie ideal of $\\mathfrak g$?",
+      "id": "solvable-ideal-span",
+      "lean_fragment": "          ∃ I : LieIdeal K L,\n            (I : Submodule K L) = Submodule.span K (b '' W) ∧ LieAlgebra.IsSolvable I",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5a5523a684f37b1031a99547af76ae11e368cc06",
+  "reading": {
+    "en": {
+      "contribution": "The question asks whether a nonzero center forces the given graph to display a proper nonempty subset closed under outgoing edges whose basis span is a solvable ideal.",
+      "credit": "Tim Heib and David Edward Bruschi pose Conjecture 80 on page 46 and discuss dimension three on page 47. TrureTuring records a four-dimensional refutation. The proposed proof file uses a one-dimensional rational abelian algebra.",
+      "motivation": "Section IV.D relates the center of a Lie algebra to ideals visible in a graph from a fixed admissible basis. Lemma 91 uses the conjecture in a criterion for semisimplicity.",
+      "statement": "Let $K$ be any field of characteristic zero and $\\mathfrak g$ a finite-dimensional Lie algebra over $K$. Fix a minimal-graph-admissible basis $b=(x_j)_{j=1}^n$ and let $G=(V,E)$ be the corresponding minimal graph. If the center $Z(\\mathfrak g)$ is nonzero, must there exist a nonempty proper subset $W\\subsetneq V$ with the ideal-graph-property such that $\\operatorname{span}_K\\{x_j:v_j\\in W\\}$ is a solvable Lie ideal of $\\mathfrak g$?",
+      "title": "Heib–Bruschi Conjecture 80 on Solvable Ideals in Minimal Lie Algebra Graphs"
+    },
+    "zh": {
+      "contribution": "原题询问非零中心是否必然使给定极小图存在一个对出边封闭的非空真顶点子集，其基向量张成可解李理想。",
+      "credit": "Tim Heib 与 David Edward Bruschi 在第 46 页提出猜想 80，并在第 47 页讨论三维情形。TrureTuring 记录了四维反例。拟提交的解答采用一维有理阿贝尔李代数。",
+      "motivation": "第 IV.D 节研究由给定可容许基生成的极小图能否显现李代数的中心和理想。引理 91 将此猜想用于半单性的图判据。",
+      "statement": "设 $K$ 为任意特征零域，$\\mathfrak g$ 为 $K$ 上的有限维李代数。固定一组极小图可容许基 $b=(x_j)_{j=1}^n$，并记其对应的极小图为 $G=(V,E)$。若中心 $Z(\\mathfrak g)$ 非零，是否必存在非空真子集 $W\\subsetneq V$，使得 $W$ 具有理想图性质，且 $\\operatorname{span}_K\\{x_j:v_j\\in W\\}$ 是 $\\mathfrak g$ 的可解李理想？",
+      "title": "Heib–Bruschi 猜想 80：李代数极小图中的可解理想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-083858-BAE0-HeibBruschiMinimalGraphSolvableIdeal",
+  "review_scope": {
+    "boundary_cases": "The zero algebra has zero center. The one-dimensional abelian algebra has nonzero center and a singleton graph. The printed conjecture allows dimension one.",
+    "correspondence": {
+      "conclusion": "The same proper nonempty subset must satisfy outgoing-edge closure and have basis span equal to the underlying submodule of a solvable ambient Lie ideal.",
+      "correspondence": "The universal binders fix the field, Lie algebra and basis. The two implications check admissibility and nonzero center. The existential binders retain the full requirement on the subset and its span.",
+      "definitions": "Definition 16 with equation (7), Algorithm 1 and Definition 28, and Definition 75 specify admissibility, the graph, and outgoing-edge closure.",
+      "hypotheses": "Section IV assumes characteristic zero. The basis is finite and admissible, and the center of the ambient Lie algebra differs from the zero ideal.",
+      "reviewer": "site-review-TmNm-TfLW-ZijOWO9dUIUN2rNo8-uhkE2cD8vrXn30g",
+      "scope": "The conjecture concerns the given minimal graph. Conjecture 52 asks for a graph that exhibits the center, and the numbered Conjectures 82 and 83 have distinct hypotheses and conclusions.",
+      "source_statement": "Conjecture 80 in Section IV.D on page 46 makes a claim about a finite-dimensional minimal-graph-admissible Lie algebra with nonzero center and its given minimal graph."
+    },
+    "dependencies": "The target imports Mathlib.Algebra.Lie.Abelian and Mathlib.Algebra.Lie.Solvable and defines the graph predicates locally. The proof candidate imports the fixed TrureTuring graph definitions and proposition.",
+    "domains": "The target uses Type for the characteristic-zero field and the Lie-algebra carrier. A basis indexed by Fin n provides finite dimension and determines the graph.",
+    "nonvacuity": "The rational abelian examples satisfy the hypotheses. A two-dimensional example has a singleton subset witnessing the consequent, and the one-dimensional example refutes the universal assertion.",
+    "preparer": "site-publication-5a5523a684f37b1031a99547af76ae11e368cc06",
+    "reviewer": "site-review-TmNm-TfLW-ZijOWO9dUIUN2rNo8-uhkE2cD8vrXn30g",
+    "source_sha256": "5071df564693e7cf3f51a364d75cb4caab5dce9baf7394f4c51d88eb89d38d24",
+    "target_digest": "4a5d9d266a10747075e3e44344763ecbdda305dcbd223245cd879a20003b0558"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tim Heib",
+      "David Edward Bruschi"
+    ],
+    "locator": "arXiv:2601.16161v1. §IV.D, Conjecture 80, printed p. 46. Field notation is in §I, p. 2. The characteristic-zero assumption is at the start of §IV, p. 26. Admissibility is Definition 16 and Eq. (7), §II.A, p. 7. The minimal graph is given by Algorithm 1 and Definition 28, §II.B, p. 14. The ideal-graph-property is Definition 75, §IV.D, p. 43.",
+    "path": "README.md",
+    "prior_credit": "Tim Heib and David Edward Bruschi posed Conjecture 80 and discussed dimension three. TrureTuring's fixed Lean declaration HeibBruschiHiddenCenterRefutation.conjecture_fails supplies the four-dimensional rational counterexample used by its result.",
+    "revision": "5a5523a684f37b1031a99547af76ae11e368cc06",
+    "sha256": "5071df564693e7cf3f51a364d75cb4caab5dce9baf7394f4c51d88eb89d38d24"
+  },
+  "source_digest": "5071df564693e7cf3f51a364d75cb4caab5dce9baf7394f4c51d88eb89d38d24",
+  "sources": {
+    "README.md": {
+      "sha256": "5071df564693e7cf3f51a364d75cb4caab5dce9baf7394f4c51d88eb89d38d24"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Lie.Abelian\nimport Mathlib.Algebra.Lie.Solvable\n\nopen Module\n\nvariable {K L : Type} [Field K] [LieRing L] [LieAlgebra K L]\n\n/- The graph predicates follow TrureTuring's HeibBruschiCenterlessIdealGraphRefutation\n   at 837f9c718ae0607cf45876459311ba4677717d22 (Apache-2.0). -/\n\n/-- Definition 16 and Eq. (7). The zero output index is represented by `none`. -/\ndef HeibBruschi80.IsAdmissible {n : ℕ} (b : Basis (Fin n) K L) : Prop :=\n  ∃ (α : Fin n → Fin n → K) (δ : Fin n → Fin n → Option (Fin n)),\n    (∀ j k, α j k = -α k j) ∧ (∀ j k, δ j k = δ k j) ∧\n    (∀ j k, δ j k = none ↔ α j k = 0) ∧\n    ∀ j k, ⁅b j, b k⁆ = α j k • (δ j k).elim 0 b\n\n/-- Algorithm 1. An edge from `j` to `l` with label `k`. -/\ndef HeibBruschi80.Edge {n : ℕ} (b : Basis (Fin n) K L) (j k l : Fin n) : Prop :=\n  ∃ κ : K, κ ≠ 0 ∧ ⁅b j, b k⁆ = κ • b l\n\n/-- Definition 75. Every edge whose source lies in `W` also ends in `W`. -/\ndef HeibBruschi80.IdealGraphProperty {n : ℕ} (b : Basis (Fin n) K L)\n    (W : Set (Fin n)) : Prop :=\n  ∀ j k l, HeibBruschi80.Edge b j k l → j ∈ W → l ∈ W\n\n/-- Heib–Bruschi Conjecture 80, arXiv:2601.16161v1, §IV.D, p. 46. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type) [Field K] [CharZero K],\n    ∀ (L : Type) [LieRing L] [LieAlgebra K L] (n : ℕ) (b : Basis (Fin n) K L),\n      HeibBruschi80.IsAdmissible b → LieAlgebra.center K L ≠ ⊥ →\n        ∃ W : Set (Fin n), W.Nonempty ∧ W ≠ Set.univ ∧ HeibBruschi80.IdealGraphProperty b W ∧\n          ∃ I : LieIdeal K L,\n            (I : Submodule K L) = Submodule.span K (b '' W) ∧ LieAlgebra.IsSolvable I\n",
+    "state": "preparing",
+    "target_digest": "4a5d9d266a10747075e3e44344763ecbdda305dcbd223245cd879a20003b0558"
+  },
+  "target_id": "proposition"
+}

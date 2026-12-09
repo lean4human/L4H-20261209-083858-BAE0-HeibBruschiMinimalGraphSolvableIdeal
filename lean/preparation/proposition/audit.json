@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The numbered statement allows all finite dimensions. The zero algebra has zero center. Dimension one can meet both hypotheses.",
+      "clause": "field-and-fixed-graph",
+      "conclusion": "The subset is quantified after the fixed basis, its admissibility and the nonzero-center premise.",
+      "definitions": "A basis indexed by Fin n supplies finite dimension and indexes the vertices of that minimal graph.",
+      "dependencies": "Mathlib supplies fields, Lie algebras and bases. The local graph predicates use the same basis binder.",
+      "hypotheses": "Field, CharZero, LieRing and LieAlgebra supply the required structures. IsAdmissible restricts the eligible bases.",
+      "nonvacuity": "The one-dimensional abelian algebra over the rationals has an admissible singleton basis and nonzero center.",
+      "quantifiers": "The field, Lie algebra, natural number and basis are universally bound. The graph is fixed by each eligible basis.",
+      "scope_and_credit": "Heib and Bruschi pose Conjecture 80 on page 46. Section I on page 2 uses an arbitrary field, and Section IV on page 26 assumes characteristic zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal bracket vanishes. A nonzero scalar times a basis vector is nonzero, so the sentinel encodes the zero brackets.",
+      "clause": "admissible-bracket-table",
+      "conclusion": "Every basis bracket is the designated scalar times the designated basis vector, with zero vector at the sentinel.",
+      "definitions": "Option (Fin n) encodes a basis index or the sentinel none. Its elimination sends the sentinel to the zero vector.",
+      "dependencies": "The local definition uses the Lie bracket, scalar multiplication, and the Fin and Option types.",
+      "hypotheses": "The coefficient table is antisymmetric, the output table is symmetric, and the sentinel occurs precisely for zero coefficients.",
+      "nonvacuity": "The constant zero coefficient table and constant none index table witness admissibility of any abelian basis.",
+      "quantifiers": "A coefficient table and an index table for the given basis must work for all ordered pairs of basis indices.",
+      "scope_and_credit": "Definition 16 and equation (7) on page 7 give the bracket table and extend the output convention by the zero index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero brackets give no edges. For a nonzero bracket, reversing the two input indices gives the other edge by antisymmetry.",
+      "clause": "minimal-graph-edges",
+      "conclusion": "The bracket equation gives precisely the directed labeled edges used to check the ideal-graph property.",
+      "definitions": "The bracket of basis vectors j and k determines an edge from j to l with label k when it is proportional to vector l.",
+      "dependencies": "The local edge predicate uses the Mathlib bracket and scalar action on the same basis as the target.",
+      "hypotheses": "The coefficient is nonzero and the output index names a genuine basis vector. Vertices come from the fixed basis.",
+      "nonvacuity": "A nonzero bracket in an admissible basis supplies its nonzero coefficient and output index as an edge witness.",
+      "quantifiers": "For each triple j, k, l of actual basis indices, the edge predicate asks for a scalar witnessing proportionality.",
+      "scope_and_credit": "Algorithm 1 on page 14 adds the two ordered triples for a nonzero bracket. Definition 28 specifies the minimal vertex count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero algebra fails the center hypothesis. A nonzero abelian algebra has the whole algebra as its center.",
+      "clause": "nonzero-center",
+      "conclusion": "The nonzero center, together with admissibility, implies the existential requirement on the vertex subset and span.",
+      "definitions": "The center comprises vectors whose Lie bracket with every vector vanishes. The bottom Lie ideal is the zero subspace.",
+      "dependencies": "Mathlib provides LieAlgebra.center and the bottom element of the Lie ideal lattice.",
+      "hypotheses": "The center differs from the bottom Lie ideal, so a central vector distinct from zero exists.",
+      "nonvacuity": "The vector one in the rational abelian line is central and nonzero, so it witnesses the center hypothesis.",
+      "quantifiers": "The center hypothesis is applied to each eligible Lie algebra with its fixed admissible basis.",
+      "scope_and_credit": "The nonzero-center condition is in Conjecture 80 on page 46. Conjecture 83 on page 48 assumes trivial center.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a singleton vertex set the only nonempty subset is the whole set. An empty vertex set has no nonempty subset.",
+      "clause": "proper-nonempty-subset",
+      "conclusion": "The chosen set is nonempty, proper and closed under outgoing edges. Its basis vectors also supply the ideal span.",
+      "definitions": "A Set (Fin n) is a subset of the whole index set, and inequality to Set.univ makes it proper.",
+      "dependencies": "Mathlib sets encode vertex membership and the whole vertex set, and the local graph predicate checks closure.",
+      "hypotheses": "Both admissibility of the fixed basis and nonzero center are hypotheses before the existential assertion.",
+      "nonvacuity": "In an abelian two-dimensional example a singleton vertex is proper and nonempty and its line is an abelian ideal.",
+      "quantifiers": "A single existentially chosen subset is used in all vertex conditions and in the subsequent span equation.",
+      "scope_and_credit": "Conjecture 80 on page 46 requires a proper nonempty subset. Page 73 explicitly includes the one-vertex minimal graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The closure implication holds in an edgeless graph. Nonemptiness and properness are separate conjuncts.",
+      "clause": "outgoing-edge-closure",
+      "conclusion": "The endpoint membership expresses that every edge starting in the chosen set stays in that set.",
+      "definitions": "IdealGraphProperty uses the local Edge predicate with j as source, k as label and l as destination.",
+      "dependencies": "The predicate uses the local bracket edge definition and Mathlib set membership on the fixed basis indices.",
+      "hypotheses": "The premises are the edge relation and membership of its source in W. The edge label ranges over all vertices.",
+      "nonvacuity": "Any singleton vertex in an edgeless minimal graph of dimension at least two meets the closure condition.",
+      "quantifiers": "For all source, label and destination indices, an edge starting inside W must end inside the same W.",
+      "scope_and_credit": "Definition 75 on page 43 defines outgoing-edge closure. Lemmas 74 and 76 connect it with ideal spans for a minimal graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A proper nonempty subset spans a proper nonzero subspace. Solvability is a further requirement on the ideal.",
+      "clause": "solvable-ideal-span",
+      "conclusion": "The vertex span must be a solvable Lie ideal, meaning that its own derived series reaches zero.",
+      "definitions": "The image b applied to W gives the basis vectors. Submodule.span forms their linear span. IsSolvable uses the inherited Lie algebra on I.",
+      "dependencies": "Mathlib exposes the underlying LieIdeal submodule and the derived-series solvability predicate.",
+      "hypotheses": "LieIdeal imposes closure under bracketing with the ambient algebra. The equality specifies the underlying submodule of I.",
+      "nonvacuity": "A coordinate line in a two-dimensional abelian Lie algebra is an ambient ideal whose derived bracket is zero.",
+      "quantifiers": "The conclusion supplies an ideal I of the ambient algebra for the same subset W used in the graph conditions.",
+      "scope_and_credit": "The final phrase of Conjecture 80 on page 46 requires the span itself to be a solvable ideal.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a744f08e52983511cb52f23a291237a25bff371685ab612d5b5660e9b272ab2d",
+  "repository": "lean4human/L4H-20261209-083858-BAE0-HeibBruschiMinimalGraphSolvableIdeal",
+  "reviewer_operation": "site-review-TmNm-TfLW-ZijOWO9dUIUN2rNo8-uhkE2cD8vrXn30g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and target preserve Conjecture 80 under the characteristic-zero convention of Section IV. The finite admissible basis specifies the given graph. The anchors cover the universal domain, the bracket table and edge rule, the nonzero center, the nonempty proper subset, outgoing-edge closure and the solvability of the ideal equal to its span. The frozen target states the positive conjecture so that the proof file can submit its negation.",
+  "source_digest": "5071df564693e7cf3f51a364d75cb4caab5dce9baf7394f4c51d88eb89d38d24",
+  "target_id": "proposition"
+}
