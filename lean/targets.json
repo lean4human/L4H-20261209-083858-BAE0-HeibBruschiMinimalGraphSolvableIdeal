@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-083858-BAE0-HeibBruschiMinimalGraphSolvableIdeal",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $K$ be any field of characteristic zero and $\\mathfrak g$ a finite-dimensional Lie algebra over $K$. Fix a minimal-graph-admissible basis $b=(x_j)_{j=1}^n$ and let $G=(V,E)$ be the corresponding minimal graph. If the center $Z(\\mathfrak g)$ is nonzero, must there exist a nonempty proper subset $W\\subsetneq V$ with the ideal-graph-property such that $\\operatorname{span}_K\\{x_j:v_j\\in W\\}$ is a solvable Lie ideal of $\\mathfrak g$?",
+          "title": "Heib–Bruschi Conjecture 80 on Solvable Ideals in Minimal Lie Algebra Graphs",
+          "value": "The conjecture asks whether a nonzero center forces the given minimal graph to exhibit a solvable ideal spanned by a proper subset of the basis. It supplies a premise for the graph criterion for semisimplicity in Lemma 91."
+        },
+        "zh": {
+          "statement": "设 $K$ 为任意特征零域，$\\mathfrak g$ 为 $K$ 上的有限维李代数。固定一组极小图可容许基 $b=(x_j)_{j=1}^n$，并记其对应的极小图为 $G=(V,E)$。若中心 $Z(\\mathfrak g)$ 非零，是否必存在非空真子集 $W\\subsetneq V$，使得 $W$ 具有理想图性质，且 $\\operatorname{span}_K\\{x_j:v_j\\in W\\}$ 是 $\\mathfrak g$ 的可解李理想？",
+          "title": "Heib–Bruschi 猜想 80：李代数极小图中的可解理想",
+          "value": "此猜想询问非零中心能否迫使给定的极小图显现一个由真基子集张成的可解理想。它是引理 91 中半单性的图判据所用的前提。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tim Heib",
+          "David Edward Bruschi"
+        ],
+        "locator": "arXiv:2601.16161v1. §IV.D, Conjecture 80, printed p. 46. Field notation is in §I, p. 2. The characteristic-zero assumption is at the start of §IV, p. 26. Admissibility is Definition 16 and Eq. (7), §II.A, p. 7. The minimal graph is given by Algorithm 1 and Definition 28, §II.B, p. 14. The ideal-graph-property is Definition 75, §IV.D, p. 43.",
+        "path": "README.md",
+        "prior_credit": "Tim Heib and David Edward Bruschi posed Conjecture 80 and discussed dimension three. TrureTuring's fixed Lean declaration HeibBruschiHiddenCenterRefutation.conjecture_fails supplies the four-dimensional rational counterexample used by its result.",
+        "revision": "5a5523a684f37b1031a99547af76ae11e368cc06",
+        "sha256": "5071df564693e7cf3f51a364d75cb4caab5dce9baf7394f4c51d88eb89d38d24"
+      },
+      "state": "preparing",
+      "target_digest": "4a5d9d266a10747075e3e44344763ecbdda305dcbd223245cd879a20003b0558"
+    }
+  }
 }
