@@ -24,6 +24,30 @@
           "value": "此猜想询问非零中心能否迫使给定的极小图显现一个由真基子集张成的可解理想。它是引理 91 中半单性的图判据所用的前提。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero algebra has zero center. The one-dimensional abelian algebra has nonzero center and a singleton graph. The printed conjecture allows dimension one.",
+        "correspondence": {
+          "conclusion": "The same proper nonempty subset must satisfy outgoing-edge closure and have basis span equal to the underlying submodule of a solvable ambient Lie ideal.",
+          "correspondence": "The universal binders fix the field, Lie algebra and basis. The two implications check admissibility and nonzero center. The existential binders retain the full requirement on the subset and its span.",
+          "definitions": "Definition 16 with equation (7), Algorithm 1 and Definition 28, and Definition 75 specify admissibility, the graph, and outgoing-edge closure.",
+          "hypotheses": "Section IV assumes characteristic zero. The basis is finite and admissible, and the center of the ambient Lie algebra differs from the zero ideal.",
+          "reviewer": "site-review-TmNm-TfLW-ZijOWO9dUIUN2rNo8-uhkE2cD8vrXn30g",
+          "scope": "The conjecture concerns the given minimal graph. Conjecture 52 asks for a graph that exhibits the center, and the numbered Conjectures 82 and 83 have distinct hypotheses and conclusions.",
+          "source_statement": "Conjecture 80 in Section IV.D on page 46 makes a claim about a finite-dimensional minimal-graph-admissible Lie algebra with nonzero center and its given minimal graph."
+        },
+        "dependencies": "The target imports Mathlib.Algebra.Lie.Abelian and Mathlib.Algebra.Lie.Solvable and defines the graph predicates locally. The proof candidate imports the fixed TrureTuring graph definitions and proposition.",
+        "domains": "The target uses Type for the characteristic-zero field and the Lie-algebra carrier. A basis indexed by Fin n provides finite dimension and determines the graph.",
+        "evidence": {
+          "audit_sha256": "cee99d85a9656b9443f2e73b5edcd941ef0429f1744b4eaeb6ce0e90f2437a82",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a744f08e52983511cb52f23a291237a25bff371685ab612d5b5660e9b272ab2d"
+        },
+        "nonvacuity": "The rational abelian examples satisfy the hypotheses. A two-dimensional example has a singleton subset witnessing the consequent, and the one-dimensional example refutes the universal assertion.",
+        "preparer": "site-publication-5a5523a684f37b1031a99547af76ae11e368cc06",
+        "reviewer": "site-review-TmNm-TfLW-ZijOWO9dUIUN2rNo8-uhkE2cD8vrXn30g",
+        "source_sha256": "5071df564693e7cf3f51a364d75cb4caab5dce9baf7394f4c51d88eb89d38d24",
+        "target_digest": "4a5d9d266a10747075e3e44344763ecbdda305dcbd223245cd879a20003b0558"
+      },
       "source": {
         "authors": [
           "Tim Heib",
@@ -35,7 +59,7 @@
         "revision": "5a5523a684f37b1031a99547af76ae11e368cc06",
         "sha256": "5071df564693e7cf3f51a364d75cb4caab5dce9baf7394f4c51d88eb89d38d24"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4a5d9d266a10747075e3e44344763ecbdda305dcbd223245cd879a20003b0558"
     }
   }
